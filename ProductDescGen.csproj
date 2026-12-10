@@ -12,7 +12,7 @@
     <!-- Product metadata (shown in the exe's Properties > Details on Windows) -->
     <PropertyGroup>
         <!-- Fallback for local builds; CI overrides this from the git tag -->
-        <VersionPrefix>1.3.4</VersionPrefix>
+        <VersionPrefix>1.3.5</VersionPrefix>
         <Product>Product Description Generator</Product>
         <AssemblyTitle>Product Description Generator</AssemblyTitle>
         <Description>Generates product descriptions using AI.</Description>
@@ -24,17 +24,17 @@
 
     <ItemGroup>
         <AvaloniaResource Include="Assets/app.ico" />
-        <PackageReference Include="Avalonia" Version="12.1.6" />
-        <PackageReference Include="Avalonia.Desktop" Version="12.1.6" />
-        <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.6" />
-        <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.6" />
+        <PackageReference Include="Avalonia" Version="12.2.1" />
+        <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+        <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+        <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.1" />
         <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3">
             <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
             <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
         </PackageReference>
         <PackageReference Include="HtmlAgilityPack" Version="1.13.1" />
-        <PackageReference Include="Microsoft.Extensions.AI" Version="10.11.1" />
-        <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.1" />
+        <PackageReference Include="Microsoft.Extensions.AI" Version="11.1.0" />
+        <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="11.1.0" />
     </ItemGroup>
 
     <ItemGroup>
