@@ -3,6 +3,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="650"
+        RequestedThemeVariant="Dark"
         x:Class="ProductDescGen.Windows.MainWindow"
         Title="Product Description Generator"
         Icon="/Assets/app.ico"
@@ -47,215 +48,218 @@
     </Window.Styles>
 
     <DockPanel>
-    <!-- Footer: must come before the main content so it docks to the bottom -->
-    <Border DockPanel.Dock="Bottom"
-            BorderThickness="0,1,0,0"
-            BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
-            Padding="16,6">
-        <Grid ColumnDefinitions="*,Auto,Auto">
-            <TextBlock x:Name="StatusTextBlock"
-                       Grid.Column="0"
-                       Text="Ready."
-                       FontSize="12"
-                       TextTrimming="CharacterEllipsis"
-                       Margin="0,0,16,0" />
-            <TextBlock x:Name="CopyrightTextBlock"
-                       Grid.Column="1"
-                       Text="© 2026 TESYL s.r.o."
-                       FontSize="12"
-                       Opacity="0.6"
-                       Margin="0,0,16,0" />
-            <TextBlock x:Name="VersionTextBlock"
-                       Grid.Column="2"
-                       Text="v?.?.?"
-                       FontSize="12"
-                       Opacity="0.6" />
-        </Grid>
-    </Border>
+        <!-- Footer: must come before the main content so it docks to the bottom -->
+        <Border DockPanel.Dock="Bottom"
+                BorderThickness="0,1,0,0"
+                BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                Padding="16,6">
+            <Grid ColumnDefinitions="*,Auto,Auto">
+                <TextBlock x:Name="StatusTextBlock"
+                           Grid.Column="0"
+                           Text="Ready."
+                           FontSize="12"
+                           TextTrimming="CharacterEllipsis"
+                           Margin="0,0,16,0" />
+                <TextBlock x:Name="CopyrightTextBlock"
+                           Grid.Column="1"
+                           Text="© 2026 TESYL s.r.o."
+                           FontSize="12"
+                           Opacity="0.6"
+                           Margin="0,0,16,0" />
+                <TextBlock x:Name="VersionTextBlock"
+                           Grid.Column="2"
+                           Text="v?.?.?"
+                           FontSize="12"
+                           Opacity="0.6" />
+            </Grid>
+        </Border>
 
-    <Grid ColumnDefinitions="320,Auto,*" Margin="16">
+        <Grid ColumnDefinitions="320,Auto,*" Margin="16">
 
-        <!-- Left panel: provider / model / credentials / system prompt -->
-        <ScrollViewer Grid.Column="0">
-            <StackPanel Spacing="14" Margin="0,0,12,0">
-                <TextBlock Classes="header" Text="Settings" />
+            <!-- Left panel: provider / model / credentials / system prompt -->
+            <ScrollViewer Grid.Column="0">
+                <StackPanel Spacing="14" Margin="0,0,12,0">
+                    <TextBlock Classes="header" Text="Settings" />
 
-                <StackPanel>
-                    <TextBlock Classes="label" Text="Inference provider" />
-                    <ComboBox x:Name="ProviderComboBox"
-                              HorizontalAlignment="Stretch"
-                              PlaceholderText="Select a provider"
-                              SelectedIndex="0">
-                        <ComboBoxItem Content="Google Gemini" />
-                        <ComboBoxItem Content="OpenRouter" />
-                        <ComboBoxItem Content="Venice AI" />
-                        <ComboBoxItem Content="OpenAI" />
-                    </ComboBox>
+                    <StackPanel>
+                        <TextBlock Classes="label" Text="Inference provider" />
+                        <ComboBox x:Name="ProviderComboBox"
+                                  HorizontalAlignment="Stretch"
+                                  PlaceholderText="Select a provider"
+                                  SelectedIndex="0">
+                            <ComboBoxItem Content="Google Gemini" />
+                            <ComboBoxItem Content="OpenRouter" />
+                            <ComboBoxItem Content="Venice AI" />
+                            <ComboBoxItem Content="OpenAI" />
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel>
+                        <TextBlock Classes="label" Text="API key" />
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBox x:Name="ApiKeyTextBox"
+                                     Grid.Column="0"
+                                     PasswordChar="•"
+                                     RevealPassword="{Binding #ShowApiKeyToggle.IsChecked}"
+                                     PlaceholderText="Enter your API key" />
+                            <ToggleButton x:Name="ShowApiKeyToggle"
+                                          Grid.Column="1"
+                                          Classes="sideIcon"
+                                          ToolTip.Tip="Show / hide API key">
+                                <!-- Eye icon; a vector so it renders the same regardless of font -->
+                                <PathIcon Width="16" Height="16"
+                                          Data="M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5Z" />
+                            </ToggleButton>
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel>
+                        <TextBlock Classes="label" Text="Model" />
+                        <Grid ColumnDefinitions="*,Auto">
+                            <AutoCompleteBox x:Name="ModelAutoCompleteBox"
+                                             Grid.Column="0"
+                                             HorizontalAlignment="Stretch"
+                                             FilterMode="Custom"
+                                             MinimumPrefixLength="0"
+                                             MaxDropDownHeight="300"
+                                             IsTextCompletionEnabled="False"
+                                             PlaceholderText="Search for a model" />
+                            <Button x:Name="FetchModelsButton"
+                                    Grid.Column="1"
+                                    Classes="sideIcon"
+                                    ToolTip.Tip="Fetch the model list from the provider">
+                                <!-- Downward arrow; a vector icon so it renders the same regardless of font -->
+                                <PathIcon Width="12" Height="12"
+                                          Data="M7,0 L9,0 L9,11 L13.3,6.7 L14.7,8.1 L8,14.8 L1.3,8.1 L2.7,6.7 L7,11 Z" />
+                            </Button>
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel>
+                        <TextBlock Classes="label" Text="Reasoning effort level" />
+                        <ComboBox x:Name="ReasoningLevelComboBox"
+                                  HorizontalAlignment="Stretch"
+                                  SelectedIndex="0"
+                                  ToolTip.Tip="Reasoning effort. Only reasoning models support this; use Default for others. Higher level means more token usage and higher cost, but better results.">
+                            <ComboBoxItem Content="Default"
+                                          ToolTip.Tip="Provider default. Use with caution, as some providers may default to something higher than expected." />
+                            <ComboBoxItem Content="None"
+                                          ToolTip.Tip="Turns off reasoning. Not all models support this." />
+                            <ComboBoxItem Content="Low" />
+                            <ComboBoxItem Content="Medium" />
+                            <ComboBoxItem Content="High" />
+                            <ComboBoxItem Content="Ultra"
+                                          ToolTip.Tip="Referred to as 'xhigh' on API level. Not all models support this. Causes extremely high token usage." />
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel>
+                        <TextBlock Classes="label" Text="System prompt" />
+                        <CheckBox x:Name="AllowEditSystemPromptCheckBox"
+                                  IsChecked="False"
+                                  Content="Allow editing system prompt" />
+                        <TextBox x:Name="SystemPromptTextBox"
+                                 Margin="0,6,0,0"
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 Height="200"
+                                 VerticalContentAlignment="Top"
+                                 IsVisible="{Binding #AllowEditSystemPromptCheckBox.IsChecked}"
+                                 IsEnabled="{Binding #AllowEditSystemPromptCheckBox.IsChecked}"
+                                 PlaceholderText="You are a copywriter who writes concise, persuasive product descriptions..." />
+                    </StackPanel>
                 </StackPanel>
-                
-                <StackPanel>
-                    <TextBlock Classes="label" Text="API key" />
-                    <Grid ColumnDefinitions="*,Auto">
-                        <TextBox x:Name="ApiKeyTextBox"
-                                 Grid.Column="0"
-                                 PasswordChar="•"
-                                 RevealPassword="{Binding #ShowApiKeyToggle.IsChecked}"
-                                 PlaceholderText="Enter your API key" />
-                        <ToggleButton x:Name="ShowApiKeyToggle"
-                                      Grid.Column="1"
-                                      Classes="sideIcon"
-                                      ToolTip.Tip="Show / hide API key">
-                            <!-- Eye icon; a vector so it renders the same regardless of font -->
-                            <PathIcon Width="16" Height="16"
-                                      Data="M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5Z" />
-                        </ToggleButton>
-                    </Grid>
+            </ScrollViewer>
+
+            <GridSplitter Grid.Column="1" Width="1" Background="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                          ResizeDirection="Columns" />
+
+            <!-- Right panel: product input and generated description -->
+            <Grid Grid.Column="2" Margin="16,0,0,0" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*,Auto">
+                <TextBlock Grid.Row="0" Classes="header" Text="Product" />
+
+                <Grid Grid.Row="1" Margin="0,0,0,14" ColumnDefinitions="*,12,*" RowDefinitions="Auto,Auto">
+                    <StackPanel Grid.Row="0" Grid.Column="0">
+                        <TextBlock Classes="label" Text="Product name" />
+                        <TextBox x:Name="ProductNameTextBox"
+                                 PlaceholderText="e.g. Stainless Steel Water Bottle, 750 ml" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="0" Grid.Column="2">
+                        <TextBlock Classes="label" Text="Condition" />
+                        <TextBox x:Name="ConditionTextBox"
+                                 PlaceholderText="e.g. Used, minor scratches on the lid" />
+                    </StackPanel>
+
+                    <!-- Divider between the inputs and the generated output -->
+                    <Border Grid.Row="1" Grid.ColumnSpan="3"
+                            Height="1"
+                            Margin="0,14,0,0"
+                            Background="{DynamicResource SystemControlForegroundBaseLowBrush}" />
+                </Grid>
+
+                <!-- Generated output (read-only, filled by the LLM) -->
+                <StackPanel Grid.Row="2" Margin="0,0,0,10">
+                    <TextBlock Classes="label" Text="Product title" />
+                    <TextBox x:Name="ProductTitleTextBox"
+                             IsReadOnly="True"
+                             PlaceholderText="Generated product title" />
                 </StackPanel>
 
-                <StackPanel>
-                    <TextBlock Classes="label" Text="Model" />
-                    <Grid ColumnDefinitions="*,Auto">
-                        <AutoCompleteBox x:Name="ModelAutoCompleteBox"
-                                         Grid.Column="0"
-                                         HorizontalAlignment="Stretch"
-                                         FilterMode="Custom"
-                                         MinimumPrefixLength="0"
-                                         MaxDropDownHeight="300"
-                                         IsTextCompletionEnabled="False"
-                                         PlaceholderText="Search for a model" />
-                        <Button x:Name="FetchModelsButton"
-                                Grid.Column="1"
-                                Classes="sideIcon"
-                                ToolTip.Tip="Fetch the model list from the provider">
-                            <!-- Downward arrow; a vector icon so it renders the same regardless of font -->
-                            <PathIcon Width="12" Height="12"
-                                      Data="M7,0 L9,0 L9,11 L13.3,6.7 L14.7,8.1 L8,14.8 L1.3,8.1 L2.7,6.7 L7,11 Z" />
-                        </Button>
-                    </Grid>
+                <StackPanel Grid.Row="3" Margin="0,0,0,10">
+                    <TextBlock Classes="label" Text="Meta title" />
+                    <TextBox x:Name="MetaTitleTextBox"
+                             IsReadOnly="True"
+                             PlaceholderText="Generated meta title" />
                 </StackPanel>
 
-                <StackPanel>
-                    <TextBlock Classes="label" Text="Reasoning effort level" />
-                    <ComboBox x:Name="ReasoningLevelComboBox"
-                              HorizontalAlignment="Stretch"
-                              SelectedIndex="0"
-                              ToolTip.Tip="Reasoning effort. Only reasoning models support this; use Default for others. Higher level means more token usage and higher cost, but better results.">
-                        <ComboBoxItem Content="Default" ToolTip.Tip="Provider default. Use with caution, as some providers may default to something higher than expected." />
-                        <ComboBoxItem Content="None" ToolTip.Tip="Turns off reasoning. Not all models support this." />
-                        <ComboBoxItem Content="Low" />
-                        <ComboBoxItem Content="Medium" />
-                        <ComboBoxItem Content="High" />
-                        <ComboBoxItem Content="Ultra" ToolTip.Tip="Referred to as 'xhigh' on API level. Not all models support this. Causes extremely high token usage." />
-                    </ComboBox>
-                </StackPanel>
-
-                <StackPanel>
-                    <TextBlock Classes="label" Text="System prompt" />
-                    <CheckBox x:Name="AllowEditSystemPromptCheckBox"
-                              IsChecked="False"
-                              Content="Allow editing system prompt" />
-                    <TextBox x:Name="SystemPromptTextBox"
-                             Margin="0,6,0,0"
+                <StackPanel Grid.Row="4" Margin="0,0,0,10">
+                    <TextBlock Classes="label" Text="Meta description" />
+                    <TextBox x:Name="MetaDescriptionTextBox"
+                             IsReadOnly="True"
                              AcceptsReturn="True"
                              TextWrapping="Wrap"
-                             Height="200"
+                             Height="64"
                              VerticalContentAlignment="Top"
-                             IsVisible="{Binding #AllowEditSystemPromptCheckBox.IsChecked}"
-                             IsEnabled="{Binding #AllowEditSystemPromptCheckBox.IsChecked}"
-                             PlaceholderText="You are a copywriter who writes concise, persuasive product descriptions..." />
-                </StackPanel>
-            </StackPanel>
-        </ScrollViewer>
-
-        <GridSplitter Grid.Column="1" Width="1" Background="{DynamicResource SystemControlForegroundBaseLowBrush}"
-                      ResizeDirection="Columns" />
-
-        <!-- Right panel: product input and generated description -->
-        <Grid Grid.Column="2" Margin="16,0,0,0" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*,Auto">
-            <TextBlock Grid.Row="0" Classes="header" Text="Product" />
-
-            <Grid Grid.Row="1" Margin="0,0,0,14" ColumnDefinitions="*,12,*" RowDefinitions="Auto,Auto">
-                <StackPanel Grid.Row="0" Grid.Column="0">
-                    <TextBlock Classes="label" Text="Product name" />
-                    <TextBox x:Name="ProductNameTextBox"
-                             PlaceholderText="e.g. Stainless Steel Water Bottle, 750 ml" />
+                             PlaceholderText="Generated meta description" />
                 </StackPanel>
 
-                <StackPanel Grid.Row="0" Grid.Column="2">
-                    <TextBlock Classes="label" Text="Condition" />
-                    <TextBox x:Name="ConditionTextBox"
-                             PlaceholderText="e.g. Used, minor scratches on the lid" />
-                </StackPanel>
-
-                <!-- Divider between the inputs and the generated output -->
-                <Border Grid.Row="1" Grid.ColumnSpan="3"
-                        Height="1"
-                        Margin="0,14,0,0"
-                        Background="{DynamicResource SystemControlForegroundBaseLowBrush}" />
-            </Grid>
-
-            <!-- Generated output (read-only, filled by the LLM) -->
-            <StackPanel Grid.Row="2" Margin="0,0,0,10">
-                <TextBlock Classes="label" Text="Product title" />
-                <TextBox x:Name="ProductTitleTextBox"
-                         IsReadOnly="True"
-                         PlaceholderText="Generated product title" />
-            </StackPanel>
-
-            <StackPanel Grid.Row="3" Margin="0,0,0,10">
-                <TextBlock Classes="label" Text="Meta title" />
-                <TextBox x:Name="MetaTitleTextBox"
-                         IsReadOnly="True"
-                         PlaceholderText="Generated meta title" />
-            </StackPanel>
-
-            <StackPanel Grid.Row="4" Margin="0,0,0,10">
-                <TextBlock Classes="label" Text="Meta description" />
-                <TextBox x:Name="MetaDescriptionTextBox"
+                <TextBlock Grid.Row="5" Classes="label" Text="HTML" />
+                <TextBox x:Name="HtmlTextBox"
+                         Grid.Row="6"
                          IsReadOnly="True"
                          AcceptsReturn="True"
                          TextWrapping="Wrap"
-                         Height="64"
                          VerticalContentAlignment="Top"
-                         PlaceholderText="Generated meta description" />
-            </StackPanel>
+                         FontFamily="Cascadia Mono, Consolas, monospace"
+                         PlaceholderText="Generated HTML product description" />
+                <Border x:Name="HtmlPreviewBorder"
+                        Grid.Row="6"
+                        IsVisible="False"
+                        Background="{DynamicResource TextControlBackground}"
+                        BorderBrush="{DynamicResource TextControlBorderBrush}"
+                        BorderThickness="{DynamicResource TextControlBorderThemeThickness}"
+                        CornerRadius="{DynamicResource ControlCornerRadius}">
+                    <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                                  VerticalScrollBarVisibility="Auto">
+                        <SelectableTextBlock x:Name="HtmlPreviewBlock"
+                                             TextWrapping="Wrap"
+                                             Margin="10,6" />
+                    </ScrollViewer>
+                </Border>
 
-            <TextBlock Grid.Row="5" Classes="label" Text="HTML" />
-            <TextBox x:Name="HtmlTextBox"
-                     Grid.Row="6"
-                     IsReadOnly="True"
-                     AcceptsReturn="True"
-                     TextWrapping="Wrap"
-                     VerticalContentAlignment="Top"
-                     FontFamily="Cascadia Mono, Consolas, monospace"
-                     PlaceholderText="Generated HTML product description" />
-            <Border x:Name="HtmlPreviewBorder"
-                    Grid.Row="6"
-                    IsVisible="False"
-                    Background="{DynamicResource TextControlBackground}"
-                    BorderBrush="{DynamicResource TextControlBorderBrush}"
-                    BorderThickness="{DynamicResource TextControlBorderThemeThickness}"
-                    CornerRadius="{DynamicResource ControlCornerRadius}">
-                <ScrollViewer HorizontalScrollBarVisibility="Disabled"
-                              VerticalScrollBarVisibility="Auto">
-                    <SelectableTextBlock x:Name="HtmlPreviewBlock"
-                                         TextWrapping="Wrap"
-                                         Margin="10,6" />
-                </ScrollViewer>
-            </Border>
-
-            <StackPanel Grid.Row="7"
-                        Orientation="Horizontal"
-                        HorizontalAlignment="Right"
-                        Spacing="8"
-                        Margin="0,12,0,0">
-                <Button x:Name="HtmlPreviewButton" Content="HTML Preview" />
-                <Button x:Name="ResetSettingsButton" Content="Reset Settings" />
-                <Button x:Name="ClearButton" Content="Clear" />
-                <Button x:Name="CopyButton" Content="Copy" />
-                <Button x:Name="GenerateButton" Content="Generate" Classes="accent" />
-            </StackPanel>
+                <StackPanel Grid.Row="7"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            Spacing="8"
+                            Margin="0,12,0,0">
+                    <Button x:Name="HtmlPreviewButton" Content="HTML Preview" />
+                    <Button x:Name="ResetSettingsButton" Content="Reset Settings" />
+                    <Button x:Name="ClearButton" Content="Clear" />
+                    <Button x:Name="CopyButton" Content="Copy" />
+                    <Button x:Name="GenerateButton" Content="Generate" Classes="accent" />
+                </StackPanel>
+            </Grid>
         </Grid>
-    </Grid>
     </DockPanel>
 </Window>
